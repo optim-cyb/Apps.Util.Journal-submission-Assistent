@@ -1,15 +1,3 @@
-Upravím parser tak, aby četl i tvůj ruční formát (`$^{1}$` indexy místo `\author[1]{\fnm..}`), a ověřím ho na tvém vzorku.
-
-Parser je upravený, teď ho ověřuju v Node na tvém vzorku (první pokus spadl na DOM v testovacím skriptu, ne v parseru).
-
-- **Oprava:** když v textu chybí `\author`/`\affil`, parser teď čte tvůj ruční formát (`\begin{center}`, `$^{1}$`, `\\`). Z titulu, autorů, afiliací a e-mailu corresponding authora tak vytáhne totéž co dřív.
-- **Springer sn-jnl formát:** funguje dál. Ověřeno v Node na tvém vzorku i na krátkém ukázkovém `\author/\affil` textu; v prohlížeči jsem to nespouštěl.
-- **Další úpravy:** akcenty (např. `\"{o}` → ö), `\,`, `\ `, `\%`, `\title[Short]{…}` a escapování `"` v `data-copy`. E-mail se zobrazí jen u autora, který ho má.
-- **Odhad:** jméno a příjmení se dělí podle posledního slova. U víceslovných příjmení (např. "van der X") to bude špatně.
-- **Odhad:** z afiliace `org, dept, ulice, PSČ město, země` se `Institution name` bere z první části, `details` ze zbytku před ulicí. Třetí afiliace má v details i "3rd Faculty…", pokud to nechceš, uprav ručně.
-- **Nezměněno:** abstrakt a titul ve Springer formátu se dál nečistí od LaTeXu (např. `\v{c}` zůstane).
-
-````html
 <!--
     Springer LaTeX Metadata Extractor
     Author: Jan Kohout
@@ -791,4 +779,3 @@ Parser je upravený, teď ho ověřuju v Node na tvém vzorku (první pokus spad
 </body>
 
 </html>
-````
